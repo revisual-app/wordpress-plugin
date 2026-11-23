@@ -7,8 +7,7 @@ License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.4
 
-Turn your Google Calendar or Outlook calendar into a full event communication channel: website, QR codes, emails and partner sites, always in sync.
-
+Revisual turns the Google Calendar or Outlook calendar you already use into a branded, always-current events calendar for your website, Mailchimp emails, QR codes and hosted event pages.
 
 == Description ==
 
