@@ -1,0 +1,60 @@
+name: Jira → pull requests
+
+# Jira automation (project WPP) calls the GitHub API "repository_dispatch" with one of these event types and
+# {"client_payload": {"key": "WPP-123"}}:
+#   wpp-pr-open   In Progress → QA            open PR feature/WPP-123 → develop (or reuse the open one)
+#   wpp-pr-merge  QA → Done                    merge that PR into develop (merge commit)
+#   wpp-pr-close  QA → Selected for Development close that PR (the branch stays for the next bot run)
+on:
+  repository_dispatch:
+    types: [wpp-pr-open, wpp-pr-merge, wpp-pr-close]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: jira-${{ github.event.client_payload.key }}
+  cancel-in-progress: false
+
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      KEY: ${{ github.event.client_payload.key }}
+      ACTION: ${{ github.event.action }}
+    steps:
+      - name: Validate
+        run: |
+          [[ "$KEY" =~ ^WPP-[0-9]+$ ]] || { echo "::error::Bad issue key '$KEY'"; exit 1; }
+          echo "BRANCH=feature/$KEY" >> "$GITHUB_ENV"
+
+      - name: Open PR
+        if: env.ACTION == 'wpp-pr-open'
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/branches/$BRANCH" --silent || { echo "::error::Branch $BRANCH doesn't exist"; exit 1; }
+          num=$(gh pr list --head "$BRANCH" --base develop --state open --json number -q '.[0].number')
+          if [ -n "$num" ]; then echo "PR #$num already open"; exit 0; fi
+          gh pr create --head "$BRANCH" --base develop --title "$KEY" \
+            --body "Jira: https://revisual.atlassian.net/browse/$KEY
+
+          Opened automatically when the ticket moved to QA."
+
+      - name: Merge PR
+        if: env.ACTION == 'wpp-pr-merge'
+        run: |
+          set -euo pipefail
+          num=$(gh pr list --head "$BRANCH" --base develop --state open --json number -q '.[0].number')
+          [ -n "$num" ] || { echo "::error::No open PR for $BRANCH"; exit 1; }
+          gh pr merge "$num" --merge --subject "Merge $BRANCH ($KEY) into develop"
+
+      - name: Close PR
+        if: env.ACTION == 'wpp-pr-close'
+        run: |
+          set -euo pipefail
+          num=$(gh pr list --head "$BRANCH" --base develop --state open --json number -q '.[0].number')
+          if [ -z "$num" ]; then echo "No open PR for $BRANCH"; exit 0; fi
+          gh pr close "$num" --comment "Sent back from QA in Jira ($KEY). The bot will continue on the same branch."

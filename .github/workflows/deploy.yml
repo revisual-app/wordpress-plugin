@@ -1,0 +1,85 @@
+name: Deploy to WordPress.org
+
+# Runs when main changes (the Release workflow merges develop → main), or by hand (Actions → Run workflow).
+# Replaces the old main.yml.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: wporg-deploy          # never two deploys at once
+  cancel-in-progress: false
+
+permissions:
+  contents: write              # create the GitHub release with the zip
+
+env:
+  SLUG: revisual               # plugins.svn.wordpress.org/<slug>
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version numbers agree
+        id: version
+        run: bash .github/scripts/check-version.sh | tee /dev/stderr | grep '^version=' >> "$GITHUB_OUTPUT"
+
+      - name: Stop if this version is already on wordpress.org
+        run: |
+          if svn ls "https://plugins.svn.wordpress.org/${SLUG}/tags/${{ steps.version.outputs.version }}" >/dev/null 2>&1; then
+            echo "::error::Version ${{ steps.version.outputs.version }} is already on wordpress.org — release a new version."; exit 1
+          fi
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+
+      - name: Composer install (production autoloader)
+        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install, build and package
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm run plugin-zip
+
+      - name: Unpack the plugin zip
+        id: build
+        run: |
+          set -euo pipefail
+          rm -rf build-zip && mkdir build-zip
+          unzip -q "${SLUG}.zip" -d build-zip
+          dir=build-zip
+          # plugin-zip may wrap everything in one top-level folder
+          if [ "$(ls -A build-zip | wc -l)" = 1 ] && [ -d "build-zip/$(ls -A build-zip)" ]; then dir="build-zip/$(ls -A build-zip)"; fi
+          test -f "$dir/revisual.php" && test -f "$dir/vendor/autoload.php" && test -d "$dir/build"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          ls "$dir"
+
+      # trunk = exactly the build (adds new files AND removes deleted ones), tags/<version>, and assets/.
+      - name: Deploy to WordPress.org SVN
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.SLUG }}
+          VERSION: ${{ steps.version.outputs.version }}
+          BUILD_DIR: ${{ steps.build.outputs.dir }}
+          ASSETS_DIR: assets
+
+      - name: GitHub release with the zip
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: ${{ steps.version.outputs.version }}
+          files: ${{ env.SLUG }}.zip
+          generate_release_notes: true
