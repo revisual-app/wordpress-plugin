@@ -1,0 +1,59 @@
+name: CI
+
+# Lint, build and package the plugin. Runs on pushes to feature branches (the bot's feature/WPP-* included, so
+# the check is ready before the PR exists) and on pull requests (incl. forks — no secrets are used here).
+# The zip is attached to the run so QA can install it on a test site.
+on:
+  push:
+    branches: ["feature/**"]
+  pull_request:
+    branches: [develop, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+
+      - name: PHP syntax check
+        run: find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Composer (production autoloader)
+        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint JS (report only)
+        run: npm run lint:js || echo "::warning::lint:js reported problems — see the log"
+
+      - name: Build and package
+        run: |
+          npm run build
+          npm run plugin-zip
+
+      - name: Version numbers agree
+        run: bash .github/scripts/check-version.sh || echo "::warning::Version numbers differ — fine on a feature branch, the Release workflow sets them."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revisual-plugin-zip
+          path: revisual.zip
+          retention-days: 14
