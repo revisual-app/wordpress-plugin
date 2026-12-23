@@ -7,11 +7,11 @@ License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.4
 
-Revisual turns the Google Calendar or Outlook calendar you already use into a branded, always-current events calendar for your website, Mailchimp emails, QR codes and hosted event pages.
+Turns your Google Calendar or Outlook into a branded, always-current events calendar for websites, emails and QR codes.
 
 == Description ==
 
-A great event still falls flat if the calendar says one thing and the flyer says another. Revisual closes that gap.
+Revisual turns the Google Calendar or Outlook calendar you already use into a branded, always-current events calendar for your website, Mailchimp emails, QR codes and hosted event pages.
 
 Your calendar is already where your events live — whether that's Google Calendar or Microsoft Outlook (Microsoft 365). Revisual transforms it into a complete event communication system, distributing your programme automatically across your website, printed materials, partner sites, emails, and more. One update in your calendar, and every channel stays in sync.
 
@@ -51,9 +51,9 @@ Revisual connects your calendar to the channels your audience actually uses:
 ✔ Automatic updates whenever you change an event in your calendar
 ✔ Unlimited event widgets
 ✔ Gutenberg block + shortcode embedding
-✔ Fully customizable widget builder (250+ options)
+✔ Fully customizable widget builder (250+ design options)
 ✔ QR codes & hosted event pages
-✔ Multiple widget layouts (list, grid, schedule, cards, slider, monthly view, and more)
+✔ 8 widget layouts: [cards grid](https://revisual.io/demos/cards-grid/?theme=riverside), [cards list](https://revisual.io/demos/cards-list/?theme=riverside), [detailed list](https://revisual.io/demos/detailed-list/?theme=riverside), [monthly view](https://revisual.io/demos/monthly-view/?theme=riverside), [weekly view](https://revisual.io/demos/weekly-view/?theme=riverside), [events list](https://revisual.io/demos/events-list/?theme=riverside), [tiles](https://revisual.io/demos/tiles/?theme=riverside) and [cards slider](https://revisual.io/demos/cards-slider/?theme=riverside)
 ✔ Event engagement reporting — impressions, views, and engagement ratio per event, by traffic source
 ✔ Event highlighting & branding options
 ✔ Simple script embed for non-WordPress sites, kiosks, and displays
@@ -75,8 +75,8 @@ Revisual connects your calendar to the channels your audience actually uses:
 
 = 🎨 Customization =
 
-1. Pick from multiple layouts — list, grid, cards, slider, monthly view, schedule, and more.
-2. Change colors, typography, and spacing to match your brand.
+1. Pick from 8 layouts — cards grid, cards list, detailed list, monthly view, weekly view, events list, tiles and cards slider.
+2. Change colors, typography, and spacing to match your brand with 250+ design options.
 3. Configure behaviour and UX (filters, event details visibility, date formats).
 4. Add logos and highlighted event styles to promote key events.
 5. Customize hosted event pages or redirect them to your own destinations.
@@ -196,7 +196,7 @@ No. Revisual works independently. The WordPress plugin simply makes it easier to
 
 = Can I customize the look of the widget? =
 
-Yes. The Revisual widget builder gives you full control over colors, fonts, layouts, and branding — with over 250 built-in customization options. Most sites won't need any custom code.
+Yes. Choose from 8 layouts in the Revisual widget builder, then adjust colors, fonts and branding with 250+ design options. Most sites won't need any custom code.
 
 = Can I embed widgets on multiple websites? =
 
@@ -220,7 +220,7 @@ Revisual has its own built-in caching and does not require external caching. Usi
 
 = Is developer customization possible? =
 
-Yes. Revisual outputs HTML + CSS, so developers can add custom styles as needed. With 250+ built-in options, most sites won't need extra code.
+Yes. Revisual outputs HTML + CSS, so developers can add custom styles as needed. With 250+ design options, most sites won't need extra code.
 
 = How often does syncing happen? =
 
@@ -249,6 +249,9 @@ Revisual updates are fully backward compatible. There are no breaking changes in
 
 
 == Changelog ==
+
+= 1.0.3 =
+* Readme: updated tagline, description and FAQ wording.
 
 = 1.0.2 | 19 Oct 2026 =
 * New: Microsoft Outlook (Microsoft 365) is now supported as a calendar source, alongside Google Calendar.
