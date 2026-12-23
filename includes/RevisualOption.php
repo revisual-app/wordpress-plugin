@@ -2,6 +2,10 @@
 
 namespace Revisual;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 define('REVISUAL_FIELD_PREFIX', substr(md5('revisual_filed_prefix'), 0, 8));
 
 class RevisualOption {
