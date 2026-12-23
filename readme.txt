@@ -1,7 +1,7 @@
 === Revisual – Event Communication for Google Calendar & Outlook ===
 Contributors:      piotrpoz, revisual
 Tags:              events, event calendar, google calendar, outlook calendar, calendar embed
-Tested up to:      7.1
+Tested up to:      7.2
 Stable tag:        1.0.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -249,6 +249,9 @@ Revisual updates are fully backward compatible. There are no breaking changes in
 
 
 == Changelog ==
+
+= Unreleased =
+* Readme: Tested up to WordPress 7.2 and PHP 8.6.
 
 = 1.0.3 =
 * Readme: updated tagline, description and FAQ wording.
