@@ -160,7 +160,7 @@ class RevisualAdmin {
 
                 echo '<div class="notice notice-warning"><p>';
                 echo 'Warning: The following cache plugins are active and may prevent Revisual connection settings from updating properly: ';
-                echo '<strong>' . implode( ', ', $activeCachePlugins ) . '</strong>.';
+                echo '<strong>' . esc_html( implode( ', ', $activeCachePlugins ) ) . '</strong>.';
                 echo ' Please clear their caches or temporarily disable caching during Connecting with Revisual.';
                 echo '</p></div>';
             } );

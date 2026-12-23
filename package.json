@@ -41,7 +41,7 @@
     "*.css",
     "*.js",
     "*.txt",
-    "*.json",
+    "composer.json",
     "*.md"
   ]
 }
