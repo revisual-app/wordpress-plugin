@@ -49,6 +49,10 @@
   align-items: center;
   gap: 24px;
   min-width: 0;
+
+  @media screen and (max-width: 782px) {
+    gap: 12px;
+  }
 }
 
 .rev--appbar-mark {
@@ -71,6 +75,10 @@
   display: flex;
   align-items: center;
   gap: 4px;
+
+  @media screen and (max-width: 782px) {
+    flex-wrap: wrap;
+  }
 }
 
 .rev--appbar-tab {
@@ -84,8 +92,13 @@
   font-family: $rev-font;
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   color: $rev-text-tertiary;
   cursor: pointer;
+
+  @media screen and (max-width: 782px) {
+    padding: 0 8px;
+  }
 
   &:hover {
     background: $rev-bg-subtle;
@@ -250,6 +263,11 @@
     background: #ecfdf3;
     border-color: #abefc6;
     color: #067647;
+  }
+  &_neutral {
+    background: $rev-bg-subtle;
+    border-color: $rev-border-secondary;
+    color: #475467;
   }
 }
 
@@ -533,6 +551,110 @@
   flex: none;
 }
 
+// ---------------------------------------------------------------- switch card
+
+.rev--card_switch {
+  padding: 0;
+  overflow: hidden;
+}
+
+.rev--switch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+}
+
+.rev--switch {
+  flex: none;
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border: none;
+  border-radius: 9999px;
+  background: $rev-text-quaternary;
+  cursor: pointer;
+  transition: background 0.15s ease-out;
+
+  &:hover {
+    background: $rev-text-tertiary;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px $rev-brand-600;
+  }
+
+  &.is-on {
+    background: $rev-brand-600;
+
+    &:hover {
+      background: $rev-brand-700;
+    }
+
+    .rev--switch-knob {
+      transform: translateX(20px);
+    }
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.rev--switch-knob {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: $rev-surface;
+  box-shadow: 0 1px 3px rgba(10, 13, 18, 0.1);
+  transition: transform 0.15s ease-out;
+}
+
+.rev--switch-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: $rev-text-primary;
+}
+
+.rev--switch-text {
+  max-width: 720px;
+}
+
+.rev--strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid transparent;
+
+  &_warning {
+    background: #fffaeb;
+    border-color: #fedf89;
+    color: #93370d;
+  }
+  &_success {
+    background: #ecfdf3;
+    border-color: #abefc6;
+    color: #085d3a;
+  }
+}
+
+.rev--strip-icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.rev--strip-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
 // ---------------------------------------------------------------- table card
 
 .rev--table-card {
@@ -731,6 +853,9 @@
 // ---------------------------------------------------------------- table
 
 .rev--table-scroll {
+  // Contains the absolutely positioned screen reader text, which would otherwise
+  // widen the whole page on narrow screens.
+  position: relative;
   width: 100%;
   overflow-x: auto;
 }
@@ -791,6 +916,75 @@
 .rev--col-insert {
   width: 100px;
   text-align: right;
+}
+
+.rev--col-target {
+  width: 40%;
+}
+.rev--col-edit {
+  width: 80px;
+}
+
+.rev--table_alerts {
+  min-width: 720px;
+
+  // `.rev--table th, td` sets text-align on the elements.
+  .rev--col-edit {
+    text-align: right;
+  }
+}
+
+.rev--target-page {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 20px;
+  color: $rev-text-secondary;
+}
+
+.rev--target-address {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.rev--target-link {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: $rev-brand-700;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px $rev-brand-100;
+    border-radius: $rev-radius-xs;
+  }
+}
+
+.rev--row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: $rev-brand-700;
+  text-decoration: none;
+
+  &:hover {
+    color: $rev-brand-800;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: none;
+    color: $rev-brand-700;
+    box-shadow: 0 0 0 4px $rev-brand-100;
+    border-radius: $rev-radius-xs;
+  }
 }
 
 .rev--th-sort {
@@ -958,6 +1152,10 @@
     padding: 40px 24px;
     gap: 12px;
   }
+
+  &_alerts {
+    padding: 72px 32px;
+  }
 }
 
 .rev--state-icon {
@@ -984,6 +1182,20 @@
     border-color: #fedf89;
     color: #dc6803;
   }
+
+  &_neutral {
+    background: $rev-surface;
+    border-color: $rev-border-secondary;
+    box-shadow: $rev-shadow-xs;
+    color: $rev-text-secondary;
+  }
+}
+
+.rev--state-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
 }
 
 .rev--state-title {

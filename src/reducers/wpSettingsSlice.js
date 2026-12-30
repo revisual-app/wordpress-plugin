@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { fetchWPSettings } from "../actions/wpSettings";
+import { fetchWPSettings, saveLoadAlerts } from "../actions/wpSettings";
 import { disconnectPlugin } from "../actions/settingsApp";
 
 const initialState = {
@@ -12,6 +12,9 @@ const initialState = {
 	revokeTokenUrlFetchError: null,
 	revokeTokenUrl: null,
 
+	saveLoadAlerts: false,
+	saveLoadAlertsError: null,
+
 	model: {
 		apiKey: null,
 		callbackUrl: "",
@@ -19,6 +22,7 @@ const initialState = {
 		adminEmail: "",
 		pageTitle: "",
 		pageUrl: "",
+		loadAlerts: false,
 	},
 };
 
@@ -47,6 +51,18 @@ export const wpSettingsSlice = createSlice({
 			.addCase(fetchWPSettings.rejected, (state, action) => {
 				state.fetch = false;
 				state.fetchError = action.payload;
+			})
+			.addCase(saveLoadAlerts.pending, (state) => {
+				state.saveLoadAlerts = true;
+				state.saveLoadAlertsError = null;
+			})
+			.addCase(saveLoadAlerts.fulfilled, (state, action) => {
+				state.saveLoadAlerts = false;
+				state.model.loadAlerts = action.payload.loadAlerts;
+			})
+			.addCase(saveLoadAlerts.rejected, (state, action) => {
+				state.saveLoadAlerts = false;
+				state.saveLoadAlertsError = action.payload;
 			})
 			.addCase(disconnectPlugin.pending, (state, action) => {
 				state.revokeTokenUrlFetch = true;

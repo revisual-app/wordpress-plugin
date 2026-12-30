@@ -77,6 +77,18 @@ export const AlertCircle = (props) => (
   </Svg>
 );
 
+export const CheckCircle = (props) => (
+  <Svg {...props}>
+    <path d="m8 12 3 3 5-6M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" />
+  </Svg>
+);
+
+export const Bell01 = (props) => (
+  <Svg {...props}>
+    <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9m4.3 13a1.94 1.94 0 0 0 3.4 0" />
+  </Svg>
+);
+
 export const Check = (props) => (
   <Svg {...props}>
     <path d="M20 6 9 17l-5-5" />

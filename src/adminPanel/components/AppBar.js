@@ -4,7 +4,7 @@
  */
 
 import React from "react";
-import { AvailableWidgets } from "../../consts";
+import { AdminWidgets } from "../../consts";
 import SessionCard from "./SessionCard";
 import { AppIconRaw } from "./AppIcon";
 import { useWPSettingsStore } from "../../hooks/useWPSettings";
@@ -19,7 +19,7 @@ import appConfig from "../../config/appConfig";
 const AppBar = ({ screen, onNavigate }) => {
 	const { wpSettings } = useWPSettingsStore();
 
-	const tabs = [{ name: "dashboard", title: "Dashboard" }, ...AvailableWidgets];
+	const tabs = [{ name: "dashboard", title: "Dashboard" }, ...AdminWidgets];
 
 	return (
 		<div className={"rev--appbar"}>

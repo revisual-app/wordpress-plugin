@@ -11,8 +11,15 @@ export function useWPSettingsStore() {
 		[dispatch],
 	);
 
+	const saveLoadAlerts = useCallback(
+		async (loadAlerts) =>
+			await dispatch(wpSettingsActions.saveLoadAlerts(loadAlerts)).unwrap(),
+		[dispatch],
+	);
+
 	return {
 		wpSettings: _wpSettings,
 		fetchWpSettings,
+		saveLoadAlerts,
 	};
 }
