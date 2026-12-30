@@ -18,7 +18,7 @@ const SKELETON_WIDTHS = [
 	["60%", "70%", "86%", "62%"],
 ];
 
-export const LoadingRows = ({ columns }) => (
+export const LoadingRows = ({ columns, label = "Loading calendars" }) => (
 	<>
 		{SKELETON_WIDTHS.map((widths, i) => (
 			<tr
@@ -37,34 +37,50 @@ export const LoadingRows = ({ columns }) => (
 			</tr>
 		))}
 		<tr className={"screen-reader-text"}>
-			<td colSpan={columns}>Loading calendars</td>
+			<td colSpan={columns}>{label}</td>
 		</tr>
 	</>
 );
 
-export const NoResultsState = ({ columns, filtering, onClearFilters }) => (
-	<tr>
-		<td colSpan={columns}>
-			<div className={"rev--state rev--state_inline"}>
-				<h3 className={"rev--state-title"}>No calendars found</h3>
-				<p className={"rev--state-text"}>
-					{filtering
-						? "No calendar matches these filters. Try a different search or template."
-						: "There is nothing to show here yet."}
-				</p>
-				{filtering ? (
-					<button
-						type={"button"}
-						className={"rev--btn rev--btn_secondary"}
-						onClick={onClearFilters}
-					>
-						Clear filters
-					</button>
-				) : null}
-			</div>
-		</td>
-	</tr>
-);
+/**
+ * @param {number} props.columns
+ * @param {boolean} props.filtering
+ * @param {function} props.onClearFilters
+ * @param {string=} props.title
+ * @param {string|null=} props.filteringText  null leaves only the title
+ * @returns {Element}
+ * @constructor
+ */
+export const NoResultsState = ({
+	columns,
+	filtering,
+	onClearFilters,
+	title = "No calendars found",
+	filteringText = "No calendar matches these filters. Try a different search or template.",
+}) => {
+	const text = filtering ? filteringText : "There is nothing to show here yet.";
+	const description = text ? <p className={"rev--state-text"}>{text}</p> : null;
+
+	return (
+		<tr>
+			<td colSpan={columns}>
+				<div className={"rev--state rev--state_inline"}>
+					<h3 className={"rev--state-title"}>{title}</h3>
+					{description}
+					{filtering ? (
+						<button
+							type={"button"}
+							className={"rev--btn rev--btn_secondary"}
+							onClick={onClearFilters}
+						>
+							Clear filters
+						</button>
+					) : null}
+				</div>
+			</td>
+		</tr>
+	);
+};
 
 export const EmptyState = ({ widgetType, onRefresh }) => (
 	<div className={"rev--table-card"}>
@@ -94,19 +110,28 @@ export const EmptyState = ({ widgetType, onRefresh }) => (
 	</div>
 );
 
-export const ErrorState = ({ error, onRetry }) => (
+/**
+ * @param {Object} props.error
+ * @param {string=} props.error.message
+ * @param {function} props.onRetry
+ * @param {string=} props.title
+ * @param {string=} props.fallbackText  shown when the error has no message
+ * @returns {Element}
+ * @constructor
+ */
+export const ErrorState = ({
+	error,
+	onRetry,
+	title = "We could not load your calendars",
+	fallbackText = `Calendars already on your site keep working. ${appConfig.appName} did not answer this request.`,
+}) => (
 	<div className={"rev--table-card"}>
 		<div className={"rev--state"}>
 			<span className={"rev--state-icon rev--state-icon_error"}>
 				<AlertCircle size={24} />
 			</span>
-			<h3 className={"rev--state-title"}>
-				We could not load your calendars
-			</h3>
-			<p className={"rev--state-text"}>
-				{error?.message ||
-					`Calendars already on your site keep working. ${appConfig.appName} did not answer this request.`}
-			</p>
+			<h3 className={"rev--state-title"}>{title}</h3>
+			<p className={"rev--state-text"}>{error?.message || fallbackText}</p>
 			<div className={"rev--state-actions"}>
 				<button
 					type={"button"}

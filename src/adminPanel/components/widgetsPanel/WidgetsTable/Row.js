@@ -14,27 +14,7 @@ import {
 } from "../../../../utils";
 import { AvailableTemplates } from "../../../../consts";
 import { Copy01, DotsHorizontal, Edit01, ArrowUpRight } from "../../../../icons";
-
-const dateFormatter = new Intl.DateTimeFormat(window.navigator.language, {
-	day: "numeric",
-	month: "short",
-	hour: "2-digit",
-	minute: "2-digit",
-});
-
-/**
- * @param {object} row
- * @returns {{label: string, tone: string}} availability, spelled out
- */
-const statusOf = (row) => {
-	if (!row.integration) {
-		return { label: "Not integrated", tone: "warning" };
-	}
-	if (row.available !== 1) {
-		return { label: "Not published", tone: "error" };
-	}
-	return { label: "Published", tone: "success" };
-};
+import { formatUpdated, statusOf } from "./rowHelpers";
 
 const templateLabel = (row) =>
 	(AvailableTemplates[row.widget_type] || []).find(
@@ -94,7 +74,7 @@ const Row = ({ row, onSelect }) => {
 				</td>
 				<td className={"rev--col-template"}>{templateLabel(row)}</td>
 				<td className={"rev--col-updated"}>
-					{dateFormatter.format(new Date(row.modified * 1000))}
+					{formatUpdated(row.modified)}
 				</td>
 				<td className={"rev--col-insert"}>
 					<button
@@ -148,7 +128,7 @@ const Row = ({ row, onSelect }) => {
 			</td>
 
 			<td className={"rev--col-updated"}>
-				{dateFormatter.format(new Date(row.modified * 1000))}
+				{formatUpdated(row.modified)}
 			</td>
 
 			<td className={"rev--col-actions"}>

@@ -6,11 +6,24 @@
 import React from "react";
 import { ChevronLeft, ChevronRight } from "../../../../icons";
 
-const Pagination = ({ page, pageCount, onChange }) => {
+/**
+ * @param {number} props.page
+ * @param {number} props.pageCount
+ * @param {function} props.onChange
+ * @param {string=} props.label  accessible name of the page list
+ * @returns {Element}
+ * @constructor
+ */
+const Pagination = ({
+	page,
+	pageCount,
+	onChange,
+	label = "Calendars pages",
+}) => {
 	const pages = Array.from({ length: pageCount }, (_, i) => i + 1);
 
 	return (
-		<nav className={"rev--pagination"} aria-label={"Calendars pages"}>
+		<nav className={"rev--pagination"} aria-label={label}>
 			<span className={"rev--pagination-status"}>
 				Page {page} of {pageCount}
 			</span>

@@ -13,6 +13,7 @@ import { useCallback, useEffect, useMemo, useState } from "@wordpress/element";
 import { useWidgetsStore } from "../../../../hooks/useWidgets";
 import { AvailableTemplates } from "../../../../consts";
 import Toolbar from "./Toolbar";
+import TableHead from "./TableHead";
 import Row from "./Row";
 import Pagination from "./Pagination";
 import { LoadingRows, EmptyState, NoResultsState, ErrorState } from "./States";
@@ -142,7 +143,7 @@ const WidgetsTable = ({ widgetType = "calendar", onSelect }) => {
 	useEffect(() => setPage(1), [availability, template, query, widgetType]);
 
 	const onSort = useCallback(
-		(field) => () =>
+		(field) =>
 			setSort((prev) => ({
 				field,
 				order:
@@ -192,36 +193,7 @@ const WidgetsTable = ({ widgetType = "calendar", onSelect }) => {
 
 			<div className={"rev--table-scroll"}>
 				<table className={"rev--table"}>
-					<thead>
-						<tr>
-							{columns.map((column) => (
-								<th key={column.name || "actions"} className={column.className}>
-									{column.sort ? (
-										<button
-											type={"button"}
-											className={`rev--th-sort${
-												sort.field === column.name ? " is-sorted" : ""
-											}`}
-											onClick={onSort(column.name)}
-											aria-label={`Sort by ${column.name}`}
-										>
-											{column.name}
-											<i
-												className={`rev--sort-caret rev--sort-caret_${
-													sort.field === column.name ? sort.order : "none"
-												}`}
-												aria-hidden={true}
-											/>
-										</button>
-									) : column.hideLabel ? (
-										<span className={"screen-reader-text"}>{column.label}</span>
-									) : (
-										column.name
-									)}
-								</th>
-							))}
-						</tr>
-					</thead>
+					<TableHead columns={columns} sort={sort} onSort={onSort} />
 					<tbody>
 						{loading ? (
 							<LoadingRows columns={columns.length} />

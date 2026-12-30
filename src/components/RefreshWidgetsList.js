@@ -11,10 +11,14 @@ import { RefreshCcw01 } from "../icons";
 
 /**
  * @param {boolean} showLabel
+ * @param {string} title  tooltip, and the accessible name when the label is hidden
  * @returns {Element}
  * @constructor
  */
-const RefreshWidgetsList = ({ showLabel = false }) => {
+const RefreshWidgetsList = ({
+  showLabel = false,
+  title = "Refresh calendars list",
+}) => {
   const { widgets, fetchWidgets } = useWidgetsStore();
 
   const onClick = useCallback(() => fetchWidgets(), [fetchWidgets]);
@@ -25,8 +29,8 @@ const RefreshWidgetsList = ({ showLabel = false }) => {
       className={`rev--btn rev--btn_secondary${showLabel ? "" : " rev--btn_icon"}`}
       onClick={onClick}
       disabled={widgets.fetch}
-      title={"Refresh calendars list"}
-      aria-label={showLabel ? undefined : "Refresh calendars list"}
+      title={title}
+      aria-label={showLabel ? undefined : title}
     >
       <RefreshCcw01 size={16} />
       {showLabel ? "Refresh" : null}
