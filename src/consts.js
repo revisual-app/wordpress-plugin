@@ -2,6 +2,7 @@ export const WT = {
   calendar: "calendar",
   groups: "groups",
   signups: "signup",
+  alerts: "alerts",
 };
 
 export const AvailableWidgets = [
@@ -12,10 +13,25 @@ export const AvailableWidgets = [
   },
 ];
 
+// Admin screens only. AvailableWidgets also feeds the block editor, where alerts
+// must not be selectable.
+export const AdminWidgets = [
+  ...AvailableWidgets,
+  {
+    name: WT.alerts,
+    title: "Event alerts",
+    newItemUrl: "/alert/new",
+  },
+];
+
 export const WidgetsNames = {
   [WT.calendar]: {
     title: "Calendars",
     singular: "Calendar",
+  },
+  [WT.alerts]: {
+    title: "Event alerts",
+    singular: "Event alert",
   },
 };
 

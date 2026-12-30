@@ -23,6 +23,17 @@ class RevisualOption {
 
 
 	/**
+	 * Tells whether the event alerts script loads on the site. A missing option means off.
+	 *
+	 * @return bool
+	 */
+	public static function isLoadAlertsEnabled(): bool {
+
+		return (bool) self::getValue('LoadAlerts');
+	}
+
+
+	/**
 	 * @param string $key
 	 *
 	 * @return string

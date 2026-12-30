@@ -12,6 +12,7 @@ import PageHeader from "./PageHeader";
 import RefreshWidgetsList from "../../components/RefreshWidgetsList";
 import AddNewButton from "../../components/AddNewButton";
 import appConfig from "../../config/appConfig";
+import { WT } from "../../consts";
 import { ArrowUpRight } from "../../icons";
 
 const DashboardPanel = ({ onNavigate }) => {
@@ -19,7 +20,9 @@ const DashboardPanel = ({ onNavigate }) => {
   const { orgInfo } = useOrgInfoStore();
 
   const stats = useMemo(() => {
-    const all = widgets.collection || [];
+    const all = (widgets.collection || []).filter(
+      (i) => i.widget_type === WT.calendar,
+    );
     const published = all.filter((i) => i.available === 1 && i.integration);
     return [
       { label: "Calendars", value: all.length },

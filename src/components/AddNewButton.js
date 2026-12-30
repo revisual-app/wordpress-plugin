@@ -6,7 +6,7 @@
 
 import React from "react";
 import appConfig from "../config/appConfig";
-import { AvailableWidgets, WidgetsNames } from "../consts";
+import { AdminWidgets, WidgetsNames } from "../consts";
 import { ArrowUpRight } from "../icons";
 
 /**
@@ -15,7 +15,7 @@ import { ArrowUpRight } from "../icons";
  * @constructor
  */
 const AddNewButton = ({ widgetType }) => {
-  const widgetConfig = AvailableWidgets.find((i) => i.name === widgetType);
+  const widgetConfig = AdminWidgets.find((i) => i.name === widgetType);
 
   return (
     <a

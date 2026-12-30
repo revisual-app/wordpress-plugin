@@ -31,7 +31,8 @@ export const widgetsSlice = createSlice({
       })
       .addCase(fetchWidgets.rejected, (state, action) => {
         state.fetch = false;
-        state.fetchError = action.payload;
+        // The payload is missing when the request got no readable response.
+        state.fetchError = action.payload || {};
       });
   },
 });

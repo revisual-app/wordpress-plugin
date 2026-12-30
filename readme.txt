@@ -245,10 +245,13 @@ Yes. Revisual includes an Event Engagement report that shows impressions, views,
 
 == Upgrade Notice ==
 
-Revisual updates are fully backward compatible. There are no breaking changes in this release — you can safely update without affecting existing widgets or settings.
+Event alerts are now off by default. If you use them, go to Revisual > Event alerts and turn on "Load event alerts on this site" after updating. Your calendars and other settings are not affected.
 
 
 == Changelog ==
+
+= Unreleased =
+* New: Event alerts tab with a list of your alerts and the page each one shows on. Event alerts are now off by default. If you use them, go to Revisual > Event alerts and turn on "Load event alerts on this site" after updating.
 
 = 1.0.3 =
 * Readme: updated tagline, description and FAQ wording.
