@@ -35,6 +35,24 @@ class RevisualAPI {
 				return current_user_can('manage_options');
 			}
 		));
+
+		register_rest_route('revisual/v1', '/settings', array(
+			'methods'             => \WP_REST_Server::EDITABLE,
+			'callback'            => [RevisualAPI::class, "updateSettings"],
+			'permission_callback' => function() {
+				return current_user_can('manage_options');
+			},
+			'args'                => [
+				'loadAlerts' => [
+					'type'              => 'boolean',
+					'required'          => true,
+					// Core's boolean check also accepts "true", "1" and 1.
+					'validate_callback' => function($value) {
+						return is_bool($value);
+					},
+				],
+			],
+		));
 	}
 
 
@@ -53,8 +71,34 @@ class RevisualAPI {
 				'adminEmail'  => get_bloginfo("admin_email"),
 				'pageTitle'   => get_bloginfo("title"),
 				'pageUrl'     => get_bloginfo("url"),
+				'loadAlerts'  => RevisualOption::isLoadAlertsEnabled(),
 			]
 		);
+
+	}
+
+
+	/**
+	 * @param \WP_REST_Request $request
+	 *
+	 * @return \WP_Error|\WP_HTTP_Response|\WP_REST_Response
+	 */
+	public static function updateSettings(\WP_REST_Request $request) {
+
+		$loadAlerts = $request->get_param('loadAlerts');
+
+		update_option(RevisualOption::getName('LoadAlerts'), $loadAlerts ? 1 : 0);
+
+		// update_option() also returns false when the value has not changed, so compare the stored value instead.
+		if (RevisualOption::isLoadAlertsEnabled() !== $loadAlerts) {
+			return new \WP_Error(
+				'revisual_settings_not_saved',
+				__('The setting could not be saved.', 'revisual'),
+				['status' => 500]
+			);
+		}
+
+		return rest_ensure_response(['loadAlerts' => $loadAlerts]);
 
 	}
 

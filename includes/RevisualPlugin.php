@@ -48,6 +48,10 @@ class RevisualPlugin {
 				'strategy' => 'async'
 			]);
 
+		if (!RevisualOption::isLoadAlertsEnabled()) {
+			return;
+		}
+
 		/**
 		 * Event alerts are unique as they don't need a DOM object. They are appended directly to body and are used to alert the user of certain events.
 		 */
